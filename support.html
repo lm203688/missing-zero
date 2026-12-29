@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Support — The Missing Zero</title>
+<style>
+  @font-face { font-family:"Terminal Lato"; src:url("web/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Terminal Lato"; src:url("web/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700 900; font-display:swap; }
+  :root { --bg:#071013; --bg2:#0b1c1e; --amber:#f0b84a; --crt:#6ff2b3; --cream:#e9e3ce; --muted:#8ba79b; --line:rgba(111,242,179,.22); --panel:rgba(15,32,34,.86); }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(700px 420px at 80% 0%, rgba(111,242,179,.12), transparent 65%), linear-gradient(180deg,#071013,#0b1c1e 55%,#071013); color:var(--cream); font-family:"Terminal Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.7; }
+  a { color:var(--amber); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:860px; margin:0 auto; padding:0 22px; }
+  header { border-bottom:1px solid var(--line); background:rgba(7,16,19,.88); }
+  header .wrap { display:flex; align-items:center; gap:14px; min-height:62px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.08em; color:var(--cream); }
+  .brand img { width:34px; height:34px; border-radius:9px; }
+  .brand small { display:block; font-size:10px; letter-spacing:.2em; color:var(--amber); font-weight:700; }
+  header nav { margin-left:auto; display:flex; gap:16px; font-size:13px; letter-spacing:.08em; text-transform:uppercase; font-weight:700; }
+  header nav a { color:var(--muted); } header nav a:hover { color:var(--crt); }
+  main { padding:52px 0 64px; }
+  .eyebrow { font-size:12px; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--amber); }
+  h1 { margin:8px 0 6px; font-size:clamp(38px,6vw,58px); line-height:1.02; font-weight:900; color:#f4f0df; }
+  .lede { font-size:18px; color:#c9ddd4; margin:0 0 24px; }
+  .contact { border:1px solid rgba(240,184,74,.5); background:linear-gradient(135deg, rgba(240,184,74,.14), rgba(15,32,34,.86)); border-radius:16px; padding:20px 24px; margin:0 0 24px; }
+  .contact b { display:block; font-size:13px; letter-spacing:.18em; text-transform:uppercase; color:var(--amber); margin-bottom:4px; }
+  .contact a { font-size:22px; font-weight:800; }
+  .contact p { margin:8px 0 0; color:var(--muted); font-size:15px; }
+  .faq { border:1px solid var(--line); background:var(--panel); border-radius:16px; padding:20px 24px; margin:0 0 14px; }
+  .faq h2 { margin:0 0 8px; font-size:20px; color:#f4f0df; }
+  .faq p { margin:0 0 10px; color:#c9ddd4; } .faq p:last-child { margin-bottom:0; }
+  .faq ul { margin:6px 0 10px; padding-left:20px; color:#c9ddd4; } .faq li { margin-bottom:6px; } .faq li b { color:var(--amber); }
+  .ref { list-style:none; padding:0; margin:8px 0 0; } .ref li { border-top:1px solid rgba(111,242,179,.14); padding:9px 0; } .ref li:first-child { border-top:0; }
+  .ref b { display:inline-block; min-width:118px; color:var(--amber); }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:var(--cream); background:rgba(233,227,206,.08); padding:1px 5px; border-radius:4px; }
+  footer { border-top:1px solid var(--line); padding:24px 0 38px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:10px 20px; justify-content:space-between; }
+  footer a { color:#d8efe3; font-weight:600; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html"><img src="web/icon.png" alt="The Missing Zero icon"><span>THE MISSING ZERO<small>COMPILE ERRORS · VOLUME II</small></span></a>
+  <nav><a href="index.html">Home</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+<main><div class="wrap">
+  <div class="eyebrow">Support</div>
+  <h1>Restore the dropped zeros.</h1>
+  <p class="lede">The Missing Zero is a solo offline game. If a ledger will not restore or something looks wrong, start here — most answers are one zero away.</p>
+
+  <div class="contact">
+    <b>Email support</b>
+    <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a>
+    <p>Please include your iPhone or iPad model, iOS version and a short description of what happened. We usually reply within two business days.</p>
+  </div>
+
+  <div class="faq">
+    <h2>How do I play?</h2>
+    <p>Each batch is a stack of printed dates written short as <code>YY-M-D</code>. Every single-digit month or day dropped one zero. Tap an amber field to cycle its zero: bare <code>1</code> → leading <code>01</code> → trailing <code>10</code> → bare again. A month only offers trailing zero for <code>1</code> (October); a day offers trailing zero for <code>1</code>, <code>2</code> and <code>3</code> (10, 20, 30).</p>
+  </div>
+  <div class="faq">
+    <h2>When is a batch restored?</h2>
+    <p>When every field has two digits, every row is a real calendar date, every pair of neighboring rows is exactly the printed step apart and both printed column totals agree: the sum of the restored months and the sum of the restored days. The status line below the sheet names whichever rule is still off.</p>
+  </div>
+  <div class="faq">
+    <h2>What does HINT do?</h2>
+    <p>HINT places one still-wrong zero in its true position, glows the field green and costs nothing. If several fields are still wrong it picks the first one in reading order. It never reveals the remaining zeros.</p>
+  </div>
+  <div class="faq">
+    <h2>Can a batch have two answers?</h2>
+    <p>No. Every printed batch is generated and checked so there is exactly one assignment of zeros that makes every date real, satisfies the printed step and matches both totals. The same rules are re-checked by automated tests before each release.</p>
+  </div>
+  <div class="faq">
+    <h2>How do the dates work across the year 2000?</h2>
+    <p>Two-digit years <code>00</code> to <code>99</code> are read as 2000 to 2099; a year from <code>80</code> upward would read as 1900 to 1999. The ledger spans 1999 → 2000, so <code>99-12-31</code> is followed by <code>00-01-01</code>, one day later. Leap years follow the full Gregorian rule; the year 2000 is a leap year.</p>
+  </div>
+  <div class="faq">
+    <h2>What is the Daily telex?</h2>
+    <p>One pre-printed telex per calendar date, for all 366 dates including 29 February, identical on every device and generated entirely offline with no server. Solving it adds a green mark to the DAILY button until the next day. Miss a day and nothing is lost — there is no streak to break.</p>
+  </div>
+  <div class="faq">
+    <h2>How do ledgers work?</h2>
+    <p>There are six ledgers of fifteen batches: I The Teller's Ledger, II The Dispatch Slips, III The Grid Log, IV The Wire Copy, V The Prophecy and VI Midnight. CHAPTERS on the title screen lists every ledger with its restored count and progress bar. Tap a ledger card to open its first un-restored batch; once all fifteen are restored the card is outlined in bright green and tapping it opens the first batch again.</p>
+  </div>
+  <div class="faq">
+    <h2>I lost my progress</h2>
+    <p>The Missing Zero saves to the app's private local storage. Deleting the app or resetting the device removes progress. There is no cloud save and no account to restore from. You can erase progress yourself in <b>SETTINGS</b> with ERASE ALL MARKS — it asks for a second tap within four seconds and keeps your sound setting.</p>
+  </div>
+  <div class="faq">
+    <h2>Does the game work offline?</h2>
+    <p>Yes. The Missing Zero is fully playable without a network connection. It has no ads, no in-app purchases, no analytics and no accounts.</p>
+  </div>
+  <div class="faq">
+    <h2>Reporting a bug</h2>
+    <p>Email <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a> with the ledger and batch number, the dates printed on the sheet and what you expected to happen. Screenshots help a lot.</p>
+  </div>
+
+  <div class="faq">
+    <h2>Quick rules reference</h2>
+    <ul class="ref">
+      <li><b>Field</b> A month or day slot. A full two-digit value is fixed; a single digit is short and glowing amber.</li>
+      <li><b>Zero cycle</b> Bare → leading zero (<code>0x</code>) → trailing zero (<code>x0</code>, legal where it forms a real month/day) → bare.</li>
+      <li><b>Real date</b> Month 1–12, day within the month's length, leap years included (2000 is a leap year).</li>
+      <li><b>Step</b> The printed <code>EVERY STEP +N DAYS</code>; each row must be exactly N days after the previous row.</li>
+      <li><b>Totals</b> Sum of restored month numbers and sum of restored day numbers must match both printed targets.</li>
+      <li><b>RESET</b> Restores every field in the batch to its bare single digit.</li>
+      <li><b>HINT</b> Places one still-wrong zero correctly and glows the field.</li>
+      <li><b>Ledgers</b> I The Teller's Ledger, II The Dispatch Slips, III The Grid Log, IV The Wire Copy, V The Prophecy, VI Midnight.</li>
+      <li><b>Settings</b> Sound effects on/off; ERASE ALL MARKS with a second confirming tap.</li>
+    </ul>
+  </div>
+
+  <div class="faq">
+    <h2>App Store review note</h2>
+    <p>The Missing Zero is a single-player offline game. No login, purchase or network access is required to reach all content. The title screen opens directly to the first batch; CHAPTERS, DAILY and SETTINGS are one tap away. There are no accounts and no user-generated content.</p>
+  </div>
+</div></main>
+<footer><div class="wrap">
+  <span>The Missing Zero · v1.0 · &copy; 2026 Xing Li</span>
+  <span><a href="index.html">Home</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></span>
+</div></footer>
+</body>
+</html>

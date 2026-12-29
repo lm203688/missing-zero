@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Compile Errors: The Missing Zero — a millennium ledger date puzzle. Every short month and day dropped one zero. Restore the zeros so each date is real, each gap matches the printed step and both column totals agree. 90 batches, six ledgers, a fresh daily telex. Offline, premium, on iPhone and iPad.">
+<title>The Missing Zero — A Millennium Ledger Date Puzzle</title>
+<style>
+  @font-face { font-family:"Terminal Lato"; src:url("web/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Terminal Lato"; src:url("web/fonts/Lato-Semibold.ttf") format("truetype"); font-weight:600; font-display:swap; }
+  @font-face { font-family:"Terminal Lato"; src:url("web/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700; font-display:swap; }
+  @font-face { font-family:"Terminal Lato"; src:url("web/fonts/Lato-Black.ttf") format("truetype"); font-weight:900; font-display:swap; }
+  :root { --bg:#071013; --bg2:#0b1a1c; --bg3:#050b0d; --panel:rgba(15,32,34,.86); --line:rgba(111,242,179,.22);
+    --crt:#6ff2b3; --crt-dim:#3d987c; --amber:#f0b84a; --paper:#e9e3ce; --ink:#17231d; --cream:#e9e3ce; --muted:#8ba79b; --warn:#e2645a; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--cream); font-family:"Terminal Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a { color:var(--amber); text-decoration:none; } a:hover { text-decoration:underline; }
+  .bg-wrap { position:fixed; inset:0; z-index:-2; pointer-events:none; background:
+    radial-gradient(820px 560px at 82% 2%, rgba(111,242,179,.13), transparent 64%),
+    radial-gradient(720px 520px at 6% 34%, rgba(61,152,124,.12), transparent 66%),
+    radial-gradient(880px 620px at 50% 94%, rgba(240,184,74,.06), transparent 68%),
+    linear-gradient(180deg, #071013 0%, #0b1c1e 50%, #050b0d 100%); }
+  .scanlines { position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.55; background:
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(0,0,0,.20) 3px 4px); }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 22px; }
+  header.site { position:sticky; top:0; z-index:20; background:rgba(7,16,19,.9); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+  header.site .wrap { display:flex; align-items:center; gap:18px; min-height:64px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.09em; color:var(--cream); }
+  .brand img { width:36px; height:36px; border-radius:10px; box-shadow:0 0 16px rgba(111,242,179,.3); }
+  .brand span small { display:block; font-size:10px; letter-spacing:.22em; color:var(--amber); font-weight:700; }
+  nav.top { margin-left:auto; display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; letter-spacing:.08em; }
+  nav.top a { color:var(--muted); text-transform:uppercase; font-weight:700; } nav.top a:hover { color:var(--crt); text-decoration:none; }
+  .hero { display:grid; grid-template-columns:1.04fr .96fr; gap:44px; align-items:center; padding:76px 22px 54px; }
+  .kicker { display:inline-flex; align-items:center; gap:10px; font-size:12px; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--amber); }
+  .kicker::before { content:""; width:28px; height:2px; background:linear-gradient(90deg, var(--amber), var(--crt-dim)); }
+  h1.title { margin:16px 0 6px; font-size:clamp(50px,7.8vw,96px); line-height:.92; letter-spacing:.02em; font-weight:900; color:#f4f0df; text-shadow:0 0 34px rgba(111,242,179,.24), 0 4px 0 rgba(0,0,0,.35); }
+  .title em { display:block; font-style:normal; font-size:clamp(15px,2.1vw,22px); letter-spacing:.36em; color:var(--amber); margin-top:14px; text-shadow:0 0 18px rgba(240,184,74,.28); }
+  .subtitle { margin:14px 0 14px; font-size:clamp(16px,2vw,20px); font-weight:600; letter-spacing:.06em; color:#d8efe3; }
+  .lede { margin:0 0 24px; max-width:590px; color:#c9ddd4; font-size:17px; }
+  .lede code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:var(--paper); background:rgba(233,227,206,.08); padding:1px 5px; border-radius:4px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 26px; padding:0; list-style:none; }
+  .chips li { border:1px solid var(--line); background:rgba(15,32,34,.74); padding:6px 12px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:#e4f3ea; }
+  .chips li.p { border-color:rgba(240,184,74,.6); color:#ffe0a3; } .chips li.c { border-color:rgba(111,242,179,.5); color:#c8ffe6; } .chips li.v { border-color:rgba(61,152,124,.6); color:#b7e5d4; }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .btn { display:inline-block; padding:12px 20px; border-radius:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; font-size:13px; border:1px solid var(--crt); }
+  .btn.primary { background:linear-gradient(135deg, #56e0a3, #8fffc7); color:#061410; box-shadow:0 0 28px rgba(111,242,179,.22); }
+  .btn.ghost { color:var(--amber); border-color:rgba(240,184,74,.55); background:rgba(240,184,74,.06); }
+  .btn:hover { text-decoration:none; transform:translateY(-1px); }
+  .soon { font-size:12px; color:var(--muted); letter-spacing:.06em; }
+  .hero-art { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:end; }
+  .hero-art::before { content:""; position:absolute; inset:8% -5%; border-radius:50%; background:radial-gradient(circle, rgba(111,242,179,.20), rgba(61,152,124,.12) 52%, transparent 72%); filter:blur(22px); }
+  .hero-art img { position:relative; width:100%; height:auto; display:block; border-radius:18px; border:2px solid rgba(111,242,179,.5); box-shadow:0 0 0 1px rgba(240,184,74,.25), 0 22px 54px rgba(0,0,0,.62), 0 0 44px rgba(111,242,179,.14); }
+  .hero-art img.shift { margin-bottom:34px; }
+  section { padding:56px 0; }
+  .section-head { margin-bottom:26px; }
+  .section-head .eyebrow { font-size:12px; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--amber); }
+  h2 { margin:8px 0 8px; font-size:clamp(30px,4.2vw,46px); line-height:1.06; letter-spacing:.02em; font-weight:900; color:#f4f0df; }
+  .section-head p { margin:0; color:var(--muted); max-width:820px; font-size:16px; }
+  .panel { border:1px solid var(--line); background:var(--panel); border-radius:18px; padding:22px; box-shadow:0 18px 50px rgba(0,0,0,.28); }
+  .loop { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .loop .panel h3 { margin:0 0 6px; font-size:19px; color:var(--crt); } .loop .panel p { margin:0; color:#c9ddd4; font-size:15px; }
+  .loop .num { display:inline-grid; place-items:center; width:30px; height:30px; border-radius:9px; border:1px solid rgba(240,184,74,.55); color:var(--amber); font-weight:800; margin-bottom:10px; background:rgba(240,184,74,.08); }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:38px; align-items:center; }
+  .split.rev .copy { order:2; }
+  .copy h3 { margin:0 0 10px; font-size:clamp(24px,3vw,34px); line-height:1.1; color:#f4f0df; }
+  .copy p { color:#c9ddd4; margin:0 0 14px; } .copy ul { margin:0 0 18px; padding-left:20px; color:#c9ddd4; } .copy li { margin-bottom:8px; } .copy li b { color:var(--amber); }
+  .copy .eyebrow { font-size:12px; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--amber); }
+  .phone { width:min(330px,72vw); margin:0 auto; border-radius:30px; padding:9px; border:1px solid rgba(111,242,179,.55); background:linear-gradient(180deg, rgba(15,35,36,.96), rgba(5,11,13,.98)); box-shadow:0 26px 64px rgba(0,0,0,.6), 0 0 46px rgba(111,242,179,.12); }
+  .phone img { display:block; width:100%; height:auto; border-radius:22px; border:1px solid rgba(5,11,13,.9); }
+  .chapter-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px; }
+  .chapter { border:1px solid var(--line); background:rgba(12,26,28,.82); border-radius:14px; padding:14px 14px 12px; color:#c9ddd4; position:relative; overflow:hidden; }
+  .chapter::before { content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:linear-gradient(180deg, var(--crt), rgba(111,242,179,.15)); }
+  .chapter span { display:block; color:var(--amber); font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
+  .chapter b { display:block; color:#f2eedd; font-size:16px; margin:3px 0 5px; }
+  .chapter small { color:var(--muted); font-size:13px; }
+  .stat-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:20px; }
+  .stat { text-align:center; padding:16px 10px; border:1px solid var(--line); border-radius:14px; background:rgba(12,26,28,.62); }
+  .stat b { display:block; font-size:30px; color:var(--amber); line-height:1; } .stat span { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .gallery figure { margin:0; border:1px solid var(--line); background:rgba(12,26,28,.64); border-radius:16px; padding:9px; }
+  .gallery img { width:100%; height:auto; display:block; border-radius:11px; } .gallery figcaption { padding:8px 4px 3px; font-size:13px; color:var(--muted); text-align:center; }
+  .modes { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .modes .panel h3 { margin:0 0 6px; color:var(--crt); font-size:18px; } .modes .panel p { margin:0 0 8px; color:#c9ddd4; font-size:15px; } .modes .panel small { color:var(--muted); font-size:13px; }
+  .closing { text-align:center; padding:64px 22px 76px; } .closing h2 { margin-bottom:10px; } .closing p { color:var(--muted); max-width:640px; margin:0 auto 22px; }
+  footer { border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:12px 22px; justify-content:space-between; align-items:center; } footer a { color:#d8efe3; font-weight:600; }
+  @media (max-width:900px) { .hero { grid-template-columns:1fr; padding-top:46px; } .hero-art { max-width:460px; margin:0 auto; } .loop, .modes, .chapter-grid { grid-template-columns:1fr; } .split { grid-template-columns:1fr; gap:24px; } .split.rev .copy { order:0; } .gallery { grid-template-columns:repeat(2,1fr); } .stat-row { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px) { header.site .wrap { flex-wrap:wrap; padding-top:8px; padding-bottom:8px; } nav.top { margin-left:0; gap:10px 14px; font-size:12px; } .gallery { grid-template-columns:1fr 1fr; gap:10px; } }
+</style>
+</head>
+<body id="top">
+<div class="bg-wrap"></div>
+<div class="scanlines"></div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="#top"><img src="web/icon.png" alt="The Missing Zero terminal clock icon"><span>THE MISSING ZERO<small>COMPILE ERRORS · VOLUME II</small></span></a>
+  <nav class="top"><a href="#loop">Loop</a><a href="#chapters">Ledgers</a><a href="#daily">Daily</a><a href="#gallery">Gallery</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a></nav>
+</div></header>
+
+<section class="hero wrap" style="padding-left:0;padding-right:0;">
+  <div>
+    <span class="kicker">Premium offline date-ledger puzzle</span>
+    <h1 class="title">THE MISSING<br>ZERO<em>COMPILE ERRORS · VOLUME II</em></h1>
+    <p class="subtitle">Every zero went missing. Put the dates back.</p>
+    <p class="lede">A millennium telex printed every date short: <code>99-12-3</code>, <code>00-1-1</code>, <code>00-1-2</code>. Every single-digit month or day dropped one zero. Tap an amber field to cycle its zero into place until every row is a real calendar date, every gap matches the printed step and both column totals agree.</p>
+    <ul class="chips">
+      <li class="p">90 batches · 6 ledgers</li>
+      <li class="c">366 daily telexes</li>
+      <li class="v">Hints place one zero</li>
+      <li>Offline · No ads · No in-app purchases</li>
+    </ul>
+    <div class="actions">
+      <a class="btn primary" href="#loop">See how it plays</a>
+      <a class="btn ghost" href="support.html">Support</a>
+      <span class="soon">iPhone &amp; iPad · Premium buyout</span>
+    </div>
+  </div>
+  <div class="hero-art">
+    <img class="shift" src="web/shots/shot-01.jpg" alt="The Missing Zero title screen with a telex reading 99-12-3, 99-12-31, 00-1-1, 00-1-2">
+    <img src="web/shots/shot-02.jpg" alt="Batch 01 showing four dates with amber fields waiting for their zeros">
+  </div>
+</section>
+
+<section id="loop">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The loop</div>
+      <h2>READ. TAP. BALANCE.</h2>
+      <p>A ledger is a stack of printed dates around the 1999 → 2000 rollover. Every short month or day lost exactly one zero. There is no timer, no fail state and no lives — only the next small click of arithmetic.</p>
+    </div>
+    <div class="loop">
+      <div class="panel"><span class="num">1</span><h3>Read the telex</h3><p>Each row is written <code>YY-M-D</code>. A full field already has two digits; an amber field is short. Above the rows sits the printed step: every row must be exactly that many days after the one above it.</p></div>
+      <div class="panel"><span class="num">2</span><h3>Tap an amber field</h3><p>Tap a short field to cycle its zero. Leading zero turns 1 into 01; trailing zero turns 1 into 10 (or a day 1/2/3 into 10/20/30). Tap again to cycle back to bare. Tiny dots on the field show which zero positions are legal.</p></div>
+      <div class="panel"><span class="num">3</span><h3>Balance the ledger</h3><p>When every field has two digits, every row is a real date, every gap matches the printed step and both column totals agree, the sheet glows green: <b>RUN RESTORED.</b></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="fair" class="wrap">
+  <div class="split">
+    <div class="copy">
+      <span class="eyebrow">The promise</span>
+      <h3>EVERY LEDGER HAS ONE TRUE ANSWER.</h3>
+      <p>Before a batch ships, a generator searches the zero placements for each printed ledger and keeps only puzzles with <b>exactly one</b> assignment that makes every date real, hits every printed step and matches both totals.</p>
+      <p>That means there is never a second answer hiding in the columns, and every rejection tells you which rule is still off. When the last zero lands, it clicks — literally.</p>
+      <ul>
+        <li><b>90 batches</b> across six ledgers, from four-row teller slips to seven-row midnight runs.</li>
+        <li><b>No timer, no fail state, no lives.</b> Wrong placements simply cycle on.</li>
+        <li><b>RESET</b> restores the batch. <b>HINT</b> places one still-wrong zero in its true position.</li>
+      </ul>
+    </div>
+    <div class="phone"><img src="web/shots/shot-03.jpg" alt="Batch 01 with the hint highlight glowing around the field holding 01"></div>
+  </div>
+</section>
+
+<section id="chapters">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The six ledgers</div>
+      <h2>NINETY BATCHES, SIX DESKS.</h2>
+      <p>Each ledger carries one flavour of date run and fifteen batches that grow from four rows to seven. The CHAPTERS button on the title screen shows every ledger and how many batches are restored.</p>
+    </div>
+    <div class="chapter-grid">
+      <div class="chapter"><span>Ledger I · 15 batches</span><b>The Teller's Ledger</b><small>Four rows around the year end. Short steps of 1, 2, 3, 5 and 7 days.</small></div>
+      <div class="chapter"><span>Ledger II · 15 batches</span><b>The Dispatch Slips</b><small>Four rows with weekly and short-run dispatch dates.</small></div>
+      <div class="chapter"><span>Ledger III · 15 batches</span><b>The Grid Log</b><small>Five rows across month ends, with careful 28 to 31 day boundaries.</small></div>
+      <div class="chapter"><span>Ledger IV · 15 batches</span><b>The Wire Copy</b><small>Five rows with longer steps and heavier totals.</small></div>
+      <div class="chapter"><span>Ledger V · 15 batches</span><b>The Prophecy</b><small>Six rows of long counts ending on 31 December 1999.</small></div>
+      <div class="chapter"><span>Ledger VI · 15 batches</span><b>Midnight</b><small>Six or seven rows crossing 99-12-31 into 00-01-01.</small></div>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><b>90</b><span>Batches</span></div>
+      <div class="stat"><b>6</b><span>Ledgers</span></div>
+      <div class="stat"><b>366</b><span>Daily telexes</span></div>
+      <div class="stat"><b>0</b><span>Timers</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="daily">
+  <div class="wrap">
+    <div class="split rev">
+      <div class="copy">
+        <span class="eyebrow">Daily telex</span>
+        <h3>ONE MORE, EVERY DAY.</h3>
+        <p>The DAILY button opens a telex keyed to the device's calendar date: one for every day of the year, including 29 February, pre-printed identically on every device with no server.</p>
+        <p>No network, no streak to lose. Solve today's and the DAILY button takes a green mark until tomorrow. Come back later and it will still be waiting.</p>
+      </div>
+      <div class="phone"><img src="web/shots/shot-06.jpg" alt="A date-seeded daily telex for 29 December 2026, with two zeros still to place"></div>
+    </div>
+  </div>
+</section>
+
+<section id="modes">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Quiet by design</div>
+      <h2>NO ADS. NO IAP. NO ACCOUNTS.</h2>
+      <p>Everything is unlocked from the first launch. The only choices in SETTINGS are the ones a player should have.</p>
+    </div>
+    <div class="modes">
+      <div class="panel"><h3>Campaign batches</h3><p>Begin or continue at the first un-restored batch. Finish a ledger and its card is outlined in CRT green, with a count of how many batches are restored.</p><small>Works offline, progress saved on device</small></div>
+      <div class="panel"><h3>Hints that respect the puzzle</h3><p>Stuck? HINT places one still-wrong zero in its true position and glows the field. The remaining arithmetic is still yours.</p><small>No penalty, no cooldown, no currency</small></div>
+      <div class="panel"><h3>Settings</h3><p>Sound effects on or off. ERASE ALL MARKS asks for a second confirming tap and clears restored batches and daily marks while keeping your sound setting.</p><small>No tracking, no data collected</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Gallery</div>
+      <h2>PHOSPHOR, PAPER AND AMBER.</h2>
+      <p>Machine-room teal and CRT green behind a tractor-feed printout, amber for the missing zero and bright green when the countdown holds. Built for one thumb on iPhone and iPad.</p>
+    </div>
+    <div class="gallery">
+      <figure><img src="web/shots/shot-01.jpg" alt="The Missing Zero title screen"><figcaption>Title · T-minus 00:00:02</figcaption></figure>
+      <figure><img src="web/shots/shot-02.jpg" alt="Batch 01 awaiting its four missing month zeros"><figcaption>Batch 01 · Four zeros missing</figcaption></figure>
+      <figure><img src="web/shots/shot-03.jpg" alt="Hint glow around an amber field now reading 01"><figcaption>Hint · Places one zero</figcaption></figure>
+      <figure><img src="web/shots/shot-04.jpg" alt="A restored ledger sheet in green with both totals matching"><figcaption>Restored · Both totals agree</figcaption></figure>
+      <figure><img src="web/shots/shot-05.jpg" alt="Six ledger cards with progress bars"><figcaption>Chapters · Six ledgers</figcaption></figure>
+      <figure><img src="web/shots/shot-06.jpg" alt="The daily telex for 29 December 2026"><figcaption>Daily · 29 Dec 2026</figcaption></figure>
+      <figure><img src="web/shots/shot-07.jpg" alt="Settings screen with sound toggle and erase marks"><figcaption>Settings · Sound and erase</figcaption></figure>
+      <figure><img src="web/shots/shot-08.jpg" alt="A restored daily telex with both totals green"><figcaption>Daily restored · One more tomorrow</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <h2>THE COUNTDOWN HOLDS.</h2>
+  <p>The Missing Zero is a complete premium game: no ads, no in-app purchases, no accounts, no tracking. Everything is unlocked by playing, and every ledger has exactly one answer.</p>
+  <a class="btn primary" href="support.html">Read the rules and support</a>
+</section>
+
+<footer><div class="wrap">
+  <span>The Missing Zero · v1.0 · iPhone &amp; iPad · Offline · No in-app purchases</span>
+  <span><a href="privacy.html">Privacy</a> · <a href="support.html">Support</a> · <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
